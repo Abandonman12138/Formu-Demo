@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FORMU Live Demo</title>
+    <meta
+      name="description"
+      content="FORMU live demo with body data generation, supplement output, and capsule generation playback."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="formu-demo.css" />
+  </head>
+  <body>
+    <div class="background-stage" aria-hidden="true">
+      <video class="background-video" autoplay muted loop playsinline preload="auto">
+        <source src="./background.mp4" type="video/mp4" />
+      </video>
+      <div class="background-vignette"></div>
+    </div>
+
+    <section class="intro-layer" id="introLayer">
+      <div class="intro-card">
+        <p class="eyebrow">FORMU Demo</p>
+        <h1>
+          Personalized nutrition,
+          <span>powered by live body data.</span>
+        </h1>
+        <button class="generate-button start-button" id="startDemoButton" type="button">
+          Start Demo
+        </button>
+      </div>
+    </section>
+
+    <main class="demo-page is-hidden" id="demoPage">
+      <section class="hero-card">
+        <p class="eyebrow">FORMU Live Demo</p>
+        <h1>
+          Click once.
+          <span>Generate live body data.</span>
+          Get a personalized supplement mix.
+        </h1>
+        <p class="hero-copy">
+          This demo simulates wearable and mobile wellness signals, then
+          translates recovery, stress, activity, skin temperature, and SpO2
+          trends into a personalized supplement formula for FORMU.
+        </p>
+        <button class="generate-button" id="generateButton" type="button">
+          Generate Live Health Data
+        </button>
+      </section>
+
+      <section class="dashboard" id="dashboard">
+        <article class="panel">
+          <div class="panel-head">
+            <p class="panel-label">Real-Time Wellness Inputs</p>
+            <span class="status-pill" id="statusPill">Waiting</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span>Sleep Quality</span>
+              <strong>--</strong>
+              <small>/100</small>
+            </div>
+            <div class="metric-card">
+              <span>Heart Rate</span>
+              <strong>--</strong>
+              <small>bpm</small>
+            </div>
+            <div class="metric-card">
+              <span>HRV / Stress</span>
+              <strong>--</strong>
+              <small>recovery index</small>
+            </div>
+            <div class="metric-card">
+              <span>Activity Level</span>
+              <strong>--</strong>
+              <small>daily load</small>
+            </div>
+            <div class="metric-card">
+              <span>Skin Temperature</span>
+              <strong>--</strong>
+              <small>°C</small>
+            </div>
+            <div class="metric-card">
+              <span>SpO2 Trend</span>
+              <strong>--</strong>
+              <small>%</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-accent">
+          <div class="panel-head">
+            <p class="panel-label">FORMU Supplement Output</p>
+            <span class="status-pill status-pill-accent" id="mixStatus">Ready</span>
+          </div>
+          <div class="mix-list">
+            <div class="mix-item">
+              <div class="mix-copy">
+                <span>Magnesium</span>
+                <strong>0 mg</strong>
+              </div>
+              <div class="mix-bar"><span style="width: 0%"></span></div>
+            </div>
+            <div class="mix-item">
+              <div class="mix-copy">
+                <span>L-Theanine</span>
+                <strong>0 mg</strong>
+              </div>
+              <div class="mix-bar"><span style="width: 0%"></span></div>
+            </div>
+            <div class="mix-item">
+              <div class="mix-copy">
+                <span>Vitamin C</span>
+                <strong>0 mg</strong>
+              </div>
+              <div class="mix-bar"><span style="width: 0%"></span></div>
+            </div>
+            <div class="mix-item">
+              <div class="mix-copy">
+                <span>Electrolytes</span>
+                <strong>0 mg</strong>
+              </div>
+              <div class="mix-bar"><span style="width: 0%"></span></div>
+            </div>
+            <div class="mix-item">
+              <div class="mix-copy">
+                <span>Vitamin B12</span>
+                <strong>0 mcg</strong>
+              </div>
+              <div class="mix-bar"><span style="width: 0%"></span></div>
+            </div>
+            <div class="mix-item">
+              <div class="mix-copy">
+                <span>CoQ10</span>
+                <strong>0 mg</strong>
+              </div>
+              <div class="mix-bar"><span style="width: 0%"></span></div>
+            </div>
+          </div>
+          <p class="mix-note" id="mixNote">
+            Waiting for wearable wellness inputs to generate a realistic daily supplement suggestion.
+          </p>
+          <button class="generate-button demo-video-button is-hidden" id="showCapsuleVideoButton" type="button">
+            Show Capsule Generation
+          </button>
+        </article>
+      </section>
+
+      <section class="video-demo is-hidden" id="videoDemoSection">
+        <article class="panel video-panel">
+          <div class="panel-head">
+            <p class="panel-label">Capsule Generation Demo</p>
+            <span class="status-pill">Playback</span>
+          </div>
+          <video class="capsule-video" id="capsuleVideo" controls playsinline preload="metadata">
+            <source src="./capsule-demo.mp4" type="video/mp4" />
+          </video>
+        </article>
+      </section>
+    </main>
+
+    <script src="formu-demo.js"></script>
+  </body>
+</html>
